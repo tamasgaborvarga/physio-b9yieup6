@@ -20,18 +20,6 @@
   margin-block: 2rem;
 }
 
-.eyebrow-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.eyebrow-dot::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 999px;
-  background: var(--color-brand);
-}
-
 .no-tap-highlight {
   -webkit-tap-highlight-color: transparent;
 }

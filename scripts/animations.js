@@ -35,11 +35,14 @@
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
 
-    items.forEach((el, i) => {
-      // Stagger index ha a parent kéri
+    items.forEach((el) => {
+      // Stagger, ha a szülő kéri — a sorszám a szülőn BELÜLI pozíció
+      // (korábban az oldal-szintű index ment ide, így a lap alján lévő
+      // elemek másodperces késéssel jelentek meg).
       const parent = el.parentElement;
       if (parent && parent.hasAttribute('data-stagger')) {
-        el.style.setProperty('--index', String(i));
+        const siblings = Array.from(parent.children).filter((c) => c.hasAttribute('data-reveal'));
+        el.style.setProperty('--index', String(siblings.indexOf(el)));
         el.setAttribute('data-reveal-stagger', '');
       }
       io.observe(el);

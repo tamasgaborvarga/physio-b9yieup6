@@ -20,10 +20,9 @@
   --color-line:         #E7E2D9;
   --color-line-soft:    #F0ECE4;
 
-  /* Surfaces */
-  --surface-glass:      rgba(251, 250, 248, 0.72);
-  --surface-glass-dark: rgba(251, 250, 248, 0.55);
-  --surface-card:       rgba(255, 255, 255, 0.8);
+  /* Surfaces — tömör felületek (nincs üveghatás) */
+  --surface-nav:        #FBFAF8;
+  --surface-card:       #FFFFFF;
 
   /* Typography — karakteres display groteszk (Bricolage) + semleges body
      groteszk (Plus Jakarta Sans). A Bricolage nagyobb x-magasságú, mint a
@@ -45,9 +44,9 @@
   /* Motion — organikus, folyékony expo-out: gyors indulás, hosszú kifutás */
   --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast:   200ms;
-  --dur-base:   500ms;
-  --dur-slow:   700ms;
+  --dur-fast:   160ms;   /* hover, szín, apró visszajelzés */
+  --dur-base:   240ms;   /* panel, overlay, ikon-mozgás */
+  --dur-slow:   400ms;   /* görgetésre megjelenő tartalom */
 
   /* Layout */
   --content-max:    80rem;     /* 1280px */
@@ -81,9 +80,6 @@
   /* Shadows — meleg (stone) alapú árnyékhő, nem kékes-szürke */
   --shadow-soft:  0 1px 2px rgba(28,25,23,0.04), 0 12px 32px -8px rgba(28,25,23,0.06);
   --shadow-lift:  0 16px 48px -16px rgba(15,118,110,0.22), 0 2px 8px rgba(28,25,23,0.05);
-  --shadow-glass: 0 24px 64px -24px rgba(28,25,23,0.16), inset 0 1px 0 rgba(255,255,255,0.7);
-  /* „Belső ragyogás" — kártyák felső élén finom fény, ornamens helyett textúra */
-  --shadow-inset-glow: inset 0 1px 0 rgba(255,255,255,0.85), inset 0 0 0 1px rgba(255,255,255,0.35);
 }
 
 /* ----------- Reset & base ----------- */
@@ -163,21 +159,6 @@ button {
 ::selection {
   background: var(--color-brand-light);
   color: var(--color-brand-dark);
-}
-
-/* Papír-szemcse: alig érzékelhető anyag-textúra a csont-alapon (klinika-spa
-   tapintás, nem képernyő-lapos). Topmost, pointer-events nélkül, multiply-jal
-   csak a mélyedésekbe ül — mint merített papír vagy sima vakolat. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.04;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
 }
 
 /* Reduced motion */

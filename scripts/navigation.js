@@ -104,9 +104,13 @@
     const links = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
 
-    // href → link map, és a megfigyelendő szekciók
+    // href → link map, és a megfigyelendő szekciók. A hero is figyelt
+    // (link nélkül): visszagörgetve a tetejére egyik menüpont sem aktív,
+    // nem ragad be az utoljára látott szekcióé.
     const map = new Map();
     const sections = [];
+    const hero = document.getElementById('hero');
+    if (hero) { map.set(hero, null); sections.push(hero); }
     links.forEach((link) => {
       const id = link.getAttribute('href').slice(1);
       const sec = document.getElementById(id);
@@ -129,16 +133,14 @@
       const visible = entries
         .filter((e) => e.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) {
-        const link = map.get(visible[0].target);
-        if (link) setActive(link);
-      }
+      if (visible.length) setActive(map.get(visible[0].target) || null);
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach((s) => io.observe(s));
   }
 
   function setupSmoothNavLinks() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener('click', (e) => {
         const id = link.getAttribute('href');
@@ -146,10 +148,10 @@
         const target = document.querySelector(id);
         if (!target) return;
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Move focus for a11y after the scroll settles
-        setTimeout(() => target.setAttribute('tabindex', '-1'), 0);
-        setTimeout(() => target.focus({ preventScroll: true }), 700);
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        // Fókusz áthelyezése (a11y), miután a görgetés lecsengett
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        setTimeout(() => target.focus({ preventScroll: true }), reduce ? 0 : 700);
       });
     });
   }

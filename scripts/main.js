@@ -32,7 +32,7 @@
     const grid = document.querySelector('[data-services-grid]');
     if (!grid || !Array.isArray(items)) return;
     grid.innerHTML = items.map((s, i) => `
-      <article class="service-card${s.featured ? ' is-featured' : ''}" data-reveal data-reveal-stagger style="--index:${i}; --stagger:60ms">
+      <article class="service-card${s.featured ? ' is-featured' : ''}" data-reveal data-reveal-stagger style="--index:${i % 4}; --stagger:30ms">
         ${serviceArt(s.id)}
         <div class="service-body">
           <span class="service-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
@@ -50,7 +50,7 @@
     list.innerHTML = items.map((p) => {
       const featuredClass = p.featured ? ' is-featured' : '';
       const badge = p.featured && p.badge
-        ? `<span class="price-badge">★ ${p.badge}</span>`
+        ? `<span class="price-badge">${p.badge}</span>`
         : '';
       const amount = Array.isArray(p.priceLines)
         ? `<div class="price-amount price-amount-stack">${p.priceLines.map((l) => `
@@ -59,8 +59,8 @@
         : `<div class="price-amount">${p.price}<span class="unit">${p.unit || 'Ft'}</span></div>`;
       return `
         <li class="price-row${featuredClass}">
+          ${badge}
           <div>
-            ${badge}
             <div class="price-name">${p.name}</div>
             ${p.meta ? `<div class="price-meta">${p.meta}</div>` : ''}
           </div>
